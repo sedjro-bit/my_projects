@@ -1,0 +1,155 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 2400;
+                 height: 1200;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97c2fc", "id": "HOMME", "label": "HOMME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "COMME", "label": "COMME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "GOMME", "label": "GOMME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "HOMIE", "label": "HOMIE", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "NOMME", "label": "NOMME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "POMME", "label": "POMME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "SOMME", "label": "SOMME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "TOMME", "label": "TOMME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "FEMME", "label": "FEMME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "FERME", "label": "FERME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "GEMME", "label": "GEMME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "LEMME", "label": "LEMME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "POEME", "label": "POEME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "POMMA", "label": "POMMA", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "POMPE", "label": "POMPE", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "COMBE", "label": "COMBE", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "COMMA", "label": "COMMA", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "COMTE", "label": "COMTE", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "GAMME", "label": "GAMME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "GOMMA", "label": "GOMMA", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "GEMIE", "label": "GEMIE", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "GEMMA", "label": "GEMMA", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "GERME", "label": "GERME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "NOMMA", "label": "NOMMA", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "NORME", "label": "NORME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "TOMBE", "label": "TOMBE", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "TOMMY", "label": "TOMMY", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "BERME", "label": "BERME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "DERME", "label": "DERME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "FERIE", "label": "FERIE", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "FERLE", "label": "FERLE", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "FERMA", "label": "FERMA", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "FERMI", "label": "FERMI", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "FERRE", "label": "FERRE", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "FERUE", "label": "FERUE", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "FIRME", "label": "FIRME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "FORME", "label": "FORME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "TERME", "label": "TERME", "shape": "dot", "size": 10}, {"color": "#97c2fc", "id": "SOMMA", "label": "SOMMA", "shape": "dot", "size": 10}]);
+                  edges = new vis.DataSet([{"from": "HOMME", "to": "COMME", "width": 1}, {"from": "HOMME", "to": "GOMME", "width": 1}, {"from": "HOMME", "to": "HOMIE", "width": 1}, {"from": "HOMME", "to": "NOMME", "width": 1}, {"from": "HOMME", "to": "POMME", "width": 1}, {"from": "HOMME", "to": "SOMME", "width": 1}, {"from": "HOMME", "to": "TOMME", "width": 1}, {"from": "FEMME", "to": "FERME", "width": 1}, {"from": "FEMME", "to": "GEMME", "width": 1}, {"from": "FEMME", "to": "LEMME", "width": 1}, {"from": "POMME", "to": "COMME", "width": 1}, {"from": "POMME", "to": "GOMME", "width": 1}, {"from": "POMME", "to": "NOMME", "width": 1}, {"from": "POMME", "to": "POEME", "width": 1}, {"from": "POMME", "to": "POMMA", "width": 1}, {"from": "POMME", "to": "POMPE", "width": 1}, {"from": "POMME", "to": "SOMME", "width": 1}, {"from": "POMME", "to": "TOMME", "width": 1}, {"from": "COMME", "to": "COMBE", "width": 1}, {"from": "COMME", "to": "COMMA", "width": 1}, {"from": "COMME", "to": "COMTE", "width": 1}, {"from": "COMME", "to": "GOMME", "width": 1}, {"from": "COMME", "to": "NOMME", "width": 1}, {"from": "COMME", "to": "SOMME", "width": 1}, {"from": "COMME", "to": "TOMME", "width": 1}, {"from": "GOMME", "to": "GAMME", "width": 1}, {"from": "GOMME", "to": "GEMME", "width": 1}, {"from": "GOMME", "to": "GOMMA", "width": 1}, {"from": "GOMME", "to": "NOMME", "width": 1}, {"from": "GOMME", "to": "SOMME", "width": 1}, {"from": "GOMME", "to": "TOMME", "width": 1}, {"from": "GEMME", "to": "GAMME", "width": 1}, {"from": "GEMME", "to": "GEMIE", "width": 1}, {"from": "GEMME", "to": "GEMMA", "width": 1}, {"from": "GEMME", "to": "GERME", "width": 1}, {"from": "GEMME", "to": "LEMME", "width": 1}, {"from": "NOMME", "to": "NOMMA", "width": 1}, {"from": "NOMME", "to": "NORME", "width": 1}, {"from": "NOMME", "to": "SOMME", "width": 1}, {"from": "NOMME", "to": "TOMME", "width": 1}, {"from": "TOMME", "to": "SOMME", "width": 1}, {"from": "TOMME", "to": "TOMBE", "width": 1}, {"from": "TOMME", "to": "TOMMY", "width": 1}, {"from": "FERME", "to": "BERME", "width": 1}, {"from": "FERME", "to": "DERME", "width": 1}, {"from": "FERME", "to": "FERIE", "width": 1}, {"from": "FERME", "to": "FERLE", "width": 1}, {"from": "FERME", "to": "FERMA", "width": 1}, {"from": "FERME", "to": "FERMI", "width": 1}, {"from": "FERME", "to": "FERRE", "width": 1}, {"from": "FERME", "to": "FERUE", "width": 1}, {"from": "FERME", "to": "FIRME", "width": 1}, {"from": "FERME", "to": "FORME", "width": 1}, {"from": "FERME", "to": "GERME", "width": 1}, {"from": "FERME", "to": "TERME", "width": 1}, {"from": "SOMME", "to": "SOMMA", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
